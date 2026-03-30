@@ -1,0 +1,149 @@
+/* client/src/index.css */
+
+/* =========================================
+   1. GLOBAL VARIABLES (The Design System) 
+========================================= */
+:root {
+  /* Dark Theme (Default) */
+  --bg-main: #121212; 
+  --bg-sidebar: #1e1e1e;
+  --bg-card: #2d2d2d;
+  --text-main: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #777777;
+  --border-color: #333333;
+  --active-highlight: #37373d;
+
+  /* Brand Colors */
+  --accent: #007bff;
+  --success: #4caf50;
+  --danger: #ff4d4f;
+  --warning: #ff9800;
+  --primary-purple: #9f7aea;
+  --error-bg: rgba(244, 67, 54, 0.2);
+
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Light Theme Override */
+[data-theme="light"] {
+  --bg-main: #f4f6f8;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #868e96;
+  --border-color: #dee2e6;
+  --active-highlight: #e7f1ff;
+  
+  --primary-purple: #6b46c1;
+  --error-bg: #ffebee;
+}
+
+/* =========================================
+   2. CSS RESET & BODY
+========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease; 
+}
+
+/* =========================================
+   3. GLOBAL TYPOGRAPHY 
+========================================= */
+h1, h2, h3, h4 {
+  color: var(--text-main);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Fix for ReactMarkdown so it inherits the theme colors */
+h1, h2, h3, h4, h5, h6, p, li, strong, em {
+  color: inherit;
+}
+
+/* =========================================
+   4. GLOBAL FORMS (Inputs & Selects) 
+========================================= */
+input, select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: var(--font-main);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+}
+
+/* =========================================
+   5. GLOBAL BUTTONS 
+========================================= */
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  font-family: var(--font-main);
+}
+
+button:active {
+  transform: scale(0.98); 
+}
+
+
+/* =========================================
+   6. GLOBAL THEME UTILITY CLASSES 
+   (Use these instead of inline styles!)
+========================================= */
+
+/* Backgrounds */
+.theme-bg-main { background-color: var(--bg-main); }
+.theme-bg-sidebar { background-color: var(--bg-sidebar); }
+.theme-bg-card { background-color: var(--bg-card); }
+
+/* Text Colors */
+.theme-text-main { color: var(--text-main); }
+.theme-text-secondary { color: var(--text-secondary); }
+.theme-text-muted { color: var(--text-muted); }
+.theme-text-accent { color: var(--accent); }
+.theme-text-success { color: var(--success); }
+
+/* Borders */
+.theme-border { border: 1px solid var(--border-color); }
+.theme-border-bottom { border-bottom: 1px solid var(--border-color); }

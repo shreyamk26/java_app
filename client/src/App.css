@@ -1,0 +1,165 @@
+/* 1. DEFAULT LIGHT MODE COLORS */
+:root, [data-theme="light"] {
+  --bg-main: #f8f9fa;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #212529;
+  --text-secondary: #495057;
+  --text-muted: #868e96;
+  --border-color: #dee2e6;
+  --active-highlight: #e7f1ff;
+  --accent: #007bff;
+  --success: #4caf50;
+  --error-bg: #ffebee;
+  
+  /* ADDED MISSING VARIABLES */
+  --primary-purple: #6b46c1; 
+  --danger: #dc3545;
+}
+
+/* 2. DARK MODE COLORS (Overrides the light mode) */
+/* CHANGED THIS LINE: It now listens perfectly to your toggle button! */
+[data-theme="dark"] {
+  --bg-main: #1e1e1e;
+  --bg-sidebar: #252526;
+  --bg-card: #2d2d30;
+  --text-main: #ffffff;
+  --text-secondary: #dddddd;
+  --text-muted: #aaaaaa;
+  --border-color: #333333;
+  --active-highlight: #37373d;
+  --error-bg: rgba(244, 67, 54, 0.2);
+  
+  /* ADDED MISSING VARIABLES FOR DARK MODE */
+  --primary-purple: #9f7aea; 
+  --danger: #fc8181; 
+}
+
+/* 3. FORCE THE ENTIRE BROWSER TO USE THESE COLORS */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Fix for ReactMarkdown so it inherits the theme colors */
+h1, h2, h3, h4, h5, h6, p, li, strong, em {
+  color: inherit;
+}
+
+/* --- SIDEBAR LAYOUT --- */
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar); 
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.03);
+  z-index: 10;
+  border-right: 1px solid var(--border-color); 
+}
+
+/* Sidebar Profile Section */
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color); 
+}
+
+.sidebar-profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-purple);
+}
+
+.profile-info h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.profile-info p {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  background-color: var(--primary-purple);
+  color: white;
+}
+
+.nav-logout {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nav-logout:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+  flex: 1;
+  padding: 30px 40px;
+  overflow-y: auto;
+}
+
+/* =========================================
+   GLOBAL THEME UTILITY CLASSES 
+========================================= */
+.theme-bg-main { background-color: var(--bg-main); }
+.theme-bg-sidebar { background-color: var(--bg-sidebar); }
+.theme-bg-card { background-color: var(--bg-card); }
+.theme-text-main { color: var(--text-main); }
+.theme-text-secondary { color: var(--text-secondary); }
+.theme-text-muted { color: var(--text-muted); }
+.theme-text-accent { color: var(--accent); }
+.theme-text-success { color: var(--success); }
+.theme-border { border: 1px solid var(--border-color); }
+.theme-border-bottom { border-bottom: 1px solid var(--border-color); }
+.theme-border-right { border-right: 1px solid var(--border-color); }
+.theme-border-left { border-left: 1px solid var(--border-color); }

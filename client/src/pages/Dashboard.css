@@ -1,0 +1,95 @@
+/* client/src/pages/Dashboard.css */
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+.dashboard-header h1 {
+  font-size: 30px;
+  margin: 0;
+  color: var(--text-main);
+}
+
+/* TOP METRIC CARDS */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-title {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric-change {
+  font-size: 14px;
+  font-weight: bold;
+}
+.change-up { color: var(--success); }
+.change-down { color: var(--danger); }
+
+/* MAIN DASHBOARD GRIDS */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.dash-panel {
+  background: var(--bg-card);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.dash-panel h3 {
+  margin-top: 0;
+  color: var(--text-main);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* Mock Bar Chart */
+.mock-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  height: 150px;
+  padding-top: 20px;
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+}
+.bar.blue { background-color: var(--primary-purple); }
+.bar.light { background-color: #E2E8F0; }
