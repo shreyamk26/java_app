@@ -16,7 +16,7 @@ const DSAPractice = () => {
   useEffect(() => {
     const fetchProblems = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/content');
+        const response = await axios.get('https://java-app-fqlp.onrender.com/api/content');
         setProblems(response.data);
         if (response.data.length > 0) {
           setCurrentProblem(response.data[0]);
@@ -43,7 +43,7 @@ const DSAPractice = () => {
     setIsRunning(true);
     setOutput("Compiling and running securely on server...");
     try {
-      const response = await axios.post('http://localhost:5000/api/code/run', { code });
+      const response = await axios.post('https://java-app-fqlp.onrender.com/api/code/run', { code });
       setOutput(response.data.output);
     } catch (error) {
       setOutput(error.response?.data?.output || error.message || "Network Error");

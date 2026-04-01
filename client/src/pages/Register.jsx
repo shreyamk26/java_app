@@ -18,7 +18,7 @@ const Register = () => {
 
     try {
       // 2. NOW WE ARE SENDING THE USERNAME TO THE BACKEND!
-      const response = await axios.post('http://localhost:5000/api/auth/register', {
+      const response = await axios.post('https://java-app-fqlp.onrender.com/api/auth/register', {
         username: username,
         email: email,
         password: password

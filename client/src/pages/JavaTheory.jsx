@@ -21,7 +21,7 @@ const JavaTheory = () => {
   useEffect(() => {
     const fetchContent = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/content');
+        const response = await axios.get('https://java-app-fqlp.onrender.com/api/content');
         const theoryTopics = response.data.filter(item => item.category !== 'DSA');
         theoryTopics.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
         
@@ -76,7 +76,7 @@ const JavaTheory = () => {
       if (!savedUserStr) return;
       const savedUser = JSON.parse(savedUserStr);
 
-      const response = await axios.post('http://localhost:5000/api/users/complete-module', {
+      const response = await axios.post('https://java-app-fqlp.onrender.com/api/users/complete-module', {
         email: savedUser.email, 
         moduleId: activeTopic._id
       });
@@ -104,7 +104,7 @@ const JavaTheory = () => {
     setAiResponse(''); 
     
     try {
-      const response = await axios.post('http://localhost:5000/api/ai/ask', {
+      const response = await axios.post('https://java-app-fqlp.onrender.com/api/ai/ask', {
         question: question,
         currentTopic: activeTopic.title
       });
